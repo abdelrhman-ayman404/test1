@@ -1,0 +1,354 @@
+/* =========================================================
+   GLOBAL RESET & BASE STYLES
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* makes width/padding calculations predictable */
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f4f4f4; /* light background as requested */
+  color: #333;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   NAVIGATION BAR
+   ========================================================= */
+nav {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 15px 30px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease; /* smooth hover */
+}
+
+nav ul li a:hover {
+  background-color: #4a90e2;
+  color: #ffffff;
+}
+
+/* =========================================================
+   CONTAINER - centers the form/card in the middle of the screen
+   ========================================================= */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: calc(100vh - 70px); /* fills viewport minus nav height */
+  padding: 30px 15px;
+}
+
+/* =========================================================
+   CARD STYLES (Register & Login boxes)
+   White card, rounded corners, soft shadow, smooth entrance
+   ========================================================= */
+.register-box,
+.login-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.register-box:hover,
+.login-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+}
+
+.register-box h2,
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2c3e50;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   INPUT BOX - wraps each label + field pair
+   Ensures consistent width, spacing, and alignment
+   ========================================================= */
+.input-box {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+/* Labels styled clearly and consistently */
+.input-box label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* All text-like inputs share the same width, padding, and rounded borders */
+.input-box input[type="text"],
+.input-box input[type="email"],
+.input-box input[type="password"],
+.input-box input[type="date"],
+.input-box textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fafafa;
+  color: #333;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Focus state adds a soft glow for a modern feel */
+.input-box input[type="text"]:focus,
+.input-box input[type="email"]:focus,
+.input-box input[type="password"]:focus,
+.input-box input[type="date"]:focus,
+.input-box textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+/* Textarea matches the inputs but allows vertical resizing only */
+.input-box textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+/* =========================================================
+   FILE UPLOAD STYLING
+   ========================================================= */
+.input-box input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px dashed #bbb;
+  border-radius: 8px;
+  background-color: #fafafa;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.input-box input[type="file"]:hover {
+  border-color: #4a90e2;
+  background-color: #f0f6fd;
+}
+
+/* Style the browser-generated "Choose File" button */
+.input-box input[type="file"]::file-selector-button {
+  padding: 8px 16px;
+  margin-right: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #4a90e2;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.input-box input[type="file"]::file-selector-button:hover {
+  background-color: #357abd;
+}
+
+/* =========================================================
+   GENDER / RADIO BUTTON GROUP
+   ========================================================= */
+.gender {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 6px;
+}
+
+.gender input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #bbb;
+  border-radius: 50%;
+  margin-right: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.3s ease;
+  vertical-align: middle;
+}
+
+.gender input[type="radio"]:checked {
+  border-color: #4a90e2;
+}
+
+/* Inner filled dot when radio is checked */
+.gender input[type="radio"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #4a90e2;
+  transform: translate(-50%, -50%);
+}
+
+.gender label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  cursor: pointer;
+  margin-bottom: 0; /* overrides .input-box label spacing */
+}
+
+/* =========================================================
+   BUTTONS - Submit & Reset with hover effects
+   ========================================================= */
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.buttons input[type="submit"],
+.buttons input[type="reset"] {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.15s ease, box-shadow 0.3s ease;
+}
+
+/* Primary submit button */
+.buttons input[type="submit"] {
+  background-color: #4a90e2;
+  color: #ffffff;
+}
+
+.buttons input[type="submit"]:hover {
+  background-color: #357abd;
+  box-shadow: 0 6px 14px rgba(74, 144, 226, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Secondary reset button */
+.buttons input[type="reset"] {
+  background-color: #e0e0e0;
+  color: #444;
+}
+
+.buttons input[type="reset"]:hover {
+  background-color: #cfcfcf;
+  transform: translateY(-2px);
+}
+
+/* Active (click) state for both buttons */
+.buttons input[type="submit"]:active,
+.buttons input[type="reset"]:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   ABOUT PAGE CARD (kept for consistency with the site theme)
+   ========================================================= */
+.card {
+  background-color: #ffffff;
+  max-width: 420px;
+  width: 100%;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  border: 4px solid #f4f4f4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card h1 {
+  font-size: 22px;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  font-size: 15px;
+  color: #4a90e2;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #666;
+  text-align: left;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN - MOBILE SCREENS
+   ========================================================= */
+@media (max-width: 600px) {
+  nav ul {
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .register-box,
+  .login-box,
+  .card {
+    padding: 25px 20px;
+    border-radius: 12px;
+  }
+
+  .register-box h2,
+  .login-box h2 {
+    font-size: 22px;
+  }
+
+  .gender {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}
